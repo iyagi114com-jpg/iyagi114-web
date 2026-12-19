@@ -353,3 +353,45 @@ button:hover { background: var(--white); }
   from { clip-path: inset(0 0 100% 0); }
   to   { clip-path: inset(0 0 0 0); }
 }
+
+/* ── 그대시 놀이터 — 베네치아 타자게임 (2026-12-19 v0.10) ─────────── */
+
+/* VT 파란 화면 위 게임 영역 — 마운트는 상대 위치(절대 위치 단어의
+ * 기준), 단어 레이어는 overflow 숨김(field 밖으로 나가지 않음).
+ * 단어 = 노란색(.vw — 원작 감성), 타겟 하이라이트(.vw-t), 타이핑
+ * 진행(.vd), 파괴 폭발 이펙트(.vw-x), 광폭형 피격(.vw-hurt). */
+.play-mount { position: relative; min-height: 560px; margin: 10px 0; }
+.venice-hud {
+  border: 1px solid var(--fg-dim); padding: 4px 10px; margin: 6px 0;
+  letter-spacing: 1px;
+}
+.venice-mute { margin-left: 10px; padding: 0 8px; font-size: 14px; }
+.venice-word {
+  position: relative; height: 420px; overflow: hidden;
+  border: 1px dashed var(--fg-dim); background: var(--vt-bg-deep);
+}
+.vw {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  color: var(--yellow); font-size: 21px; letter-spacing: 2px;
+  text-shadow: 0 0 6px rgba(255, 255, 85, 0.35);
+}
+.vw-t { color: var(--green); outline: 1px solid var(--green); }
+.vw .vd { color: var(--fg-dim); }
+.venice-v { color: var(--magenta); margin-right: 4px; }
+.vw-boom .venice-v { color: var(--red); }
+/* 파괴 — 폭발(확대하며 소실). 위치는 left/top이라 transform과 충돌 없음. */
+.vw-x { animation: vw-boom 0.45s ease-out forwards; }
+@keyframes vw-boom {
+  40% { transform: scale(1.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; color: var(--red); }
+}
+/* 광폭형(HP2) 첫 패스 피격 — 잠깐 붉게. */
+.vw-hurt { animation: vw-hurt 0.2s steps(2, jump-none); }
+@keyframes vw-hurt { 50% { color: var(--red); } }
+/* 단계 클리어 — 명물 이름 배너. */
+.venice-banner {
+  text-align: center; color: var(--yellow); font-weight: bold;
+  padding: 8px; margin: 6px 0; letter-spacing: 2px;
+  border-top: 1px solid var(--fg-dim); border-bottom: 1px solid var(--fg-dim);
+}
+.venice-panel { margin: 8px 0; }
