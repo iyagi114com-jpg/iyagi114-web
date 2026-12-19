@@ -165,7 +165,8 @@ table.bbs { width: 100%; border-collapse: collapse; }
    행 JSON·이슈·원장에만 기록, 화면 미표시). */
 .photos { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .photos .ph { margin: 0; }
-.photos a { display: block; position: relative; }
+/* 클릭 무효 (라운드 5) — 전역 #view a의 pointer를 되돌린다 */
+.photos a { display: block; position: relative; cursor: default; }
 /* 사진 앵커 호버 = 배경 워시 없음 — #view a:hover(일반 링크 워시
    #c8c8c8)에서 제외. 사진 앵커는 블록 전폭이라 이미지 좌우 여백에
    워시가 비는다 (사용자 2차 지시: "이미지일 경우에는 마우스 오버시,
