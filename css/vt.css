@@ -154,19 +154,25 @@ table.bbs { width: 100%; border-collapse: collapse; }
    선택자 우선순위: .post .body p(margin 5px)를 이겨야 한다. */
 .post .body p.srcline { margin: 2em 0 0; }
 
-/* 사진 블록 (2026-12-19 사진 라운드·자리예약 개정) — 상세 본문 아래.
-   .post 감성(보더 토큰 var(--fg-dim) 재사용)·세로 스택. 클릭 = 새 탭
-   원본. 자리예약 (사용자: "높이에 대한 공간을 잡아 놓고", "로딩중임을
-   표시하고, border는 표시하지 마"): 치수 저장분 = 템플릿 인라인
-   aspect-ratio로 정확 예약, 레거시(치수 없음) = 최소높이 폴백. 테두
-   리는 로드 완료(img[src]) 후에만 — 로딩 중에는 테두리가 "사이즈를
-   이미 아는 것"처럼 보여 제외. 로딩 표시 = 앵커 [data-loading]의
-   ::after("사진 로딩중…"). 자막(.phcap) = 원본 파일명·치수·용량. */
+/* 사진 블록 (2026-12-19 사진 라운드·자리예약 개정·디테일 2차) — 상세
+   본문 아래. 세로 스택. 클릭 = 새 탭 원본. 자리예약 (사용자: "높이에
+   대한 공간을 잡아 놓고", "로딩중임을 표시하고"): 치수 저장분 = 템플
+   릿 인라인 aspect-ratio로 정확 예약, 레거시(치수 없음) = 최소높이
+   폴백. 로딩 표시 = 앵커 [data-loading]의 ::after("사진 로딩중…").
+   테두리 = 없음 (2차 지시: "border도 0으로" — 로드 후 1px도 제거,
+   로딩 중 제외 논리와 무관하게 전 구간 0). 자막 = 미표시 (2차 지시:
+   "내부에 기록만 하고 밖에 보여주지는 말아줘" — 원본명·치수·용량은
+   행 JSON·이슈·원장에만 기록, 화면 미표시). */
 .photos { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .photos .ph { margin: 0; }
 .photos a { display: block; position: relative; }
+/* 사진 앵커 호버 = 배경 워시 없음 — #view a:hover(일반 링크 워시
+   #c8c8c8)에서 제외. 사진 앵커는 블록 전폭이라 이미지 좌우 여백에
+   워시가 비는다 (사용자 2차 지시: "이미지일 경우에는 마우스 오버시,
+   배경이 흐려지는 효과를 넣지 말아줘"). 우선순위: #view a:hover의
+   ID 이김 — #view .photos a:hover(1,2,1)로 능가. */
+#view .photos a:hover { background: transparent; }
 .photos img { max-width: 100%; height: auto; }
-.photos img[src] { border: 1px solid var(--fg-dim); }
 .photos a[data-loading] img:not([src]) { background: #10102a; }
 .photos a[data-loading] img:not([src]):not([data-w]) { min-height: 120px; }
 .photos a[data-loading]::after {
@@ -174,7 +180,6 @@ table.bbs { width: 100%; border-collapse: collapse; }
   display: flex; align-items: center; justify-content: center;
   color: var(--fg-dim); pointer-events: none;
 }
-.phcap { margin: 4px 0 0; font-size: 0.8em; }
 
 /* 방장 명령어 가이드 — 방장 전용 패널의 명령어 목록 */
 .owner-guide .cmdlist { list-style: none; margin: 4px 0; padding: 0; }
