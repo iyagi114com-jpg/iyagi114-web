@@ -180,6 +180,19 @@ table.bbs { width: 100%; border-collapse: collapse; }
   display: flex; align-items: center; justify-content: center;
   color: var(--fg-dim); pointer-events: none;
 }
+/* 사진 블라인드 공개 (2026-12-19 라운드 5 사용자 지시: "사진이 한줄씩
+ * 블라인드? 같은 효과가 나와야함 — 브라우저에 상관없이") — 수분
+ * (해독→Blob→src) 완료 시점에 위→아래 N스텝 공개. 화면 등장 효과
+ * (tw-blind)와 같은 언어(clip-path inset + steps)이나 원소 단위라,
+ * 로드가 화면 와이프 종료 뒤에야 끝나는 기기·네트워크에서도 항상
+ * 한줄씩 공개된다(관측 동기: 와이프 중 로드 = 블라인드가 한줄씩
+ * 공개, 와이프 후 로드 = 한번에 톡 — 기기 편차의 근본 원인). 여러
+ * 장 = JS 큐 체이닝 순차 공개(한 장 완료 후 다음 장 — "한줄씩"). */
+.photos a.ph-reveal { animation: ph-blind 480ms steps(8, jump-end) both; }
+@keyframes ph-blind {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
 
 /* 방장 명령어 가이드 — 방장 전용 패널의 명령어 목록 */
 .owner-guide .cmdlist { list-style: none; margin: 4px 0; padding: 0; }
