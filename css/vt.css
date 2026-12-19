@@ -404,7 +404,7 @@ button:hover { background: var(--white); }
 /* 하단 중앙 입력창 — 실제 입력 태그(readonly + 자동 포커스 — 라운드 4
  * 사용자 지시). 폭 340→240px 축소("너무 넓어") + 텍스트 중앙 정렬.
  * 커서 = 네이티브 caret(포커스 시 점멸). 값은 버퍼 모델이 동기화
- * (js/play.js drawInput — readonly라 네이티브 삽입 없음). */
+ * (js/play.js drawInput — 네이티브 삽입 차단 + 재동기화). */
 .venice-input {
   display: block; box-sizing: border-box;
   width: 240px; max-width: 90%; min-height: 32px; margin: 8px auto 0;
