@@ -255,6 +255,16 @@ button:hover { background: var(--white); }
 .wform textarea:focus { outline: 1px solid var(--yellow); }
 /* 폼 동작 행 — 폼 내부와 독립 버튼(개설·쓰기 토글) 공용 */
 .wactions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+/* 수정 폼 사진 칩 (2026-12-19 v0.10) — 기존·신규 사진 미리보기 + ✕ 삭제.
+ * 빈 컨테이너는 접힌다(마진 없음). */
+.ef-photos { display: flex; flex-wrap: wrap; gap: 6px; }
+.ef-photos:empty { display: none; }
+.ef-photo { display: inline-flex; align-items: center; gap: 2px;
+            border: 1px solid var(--fg-dim); padding: 1px 6px;
+            max-width: 100%; overflow-wrap: anywhere; }
+.ef-photo button { background: none; border: 0; color: var(--fg-dim);
+                   font: inherit; cursor: pointer; padding: 0 2px; }
+.ef-photo button:hover { color: var(--red); }
 
 /* 로그인 */
 .loginbox { max-width: 460px; margin: 24px auto; }
