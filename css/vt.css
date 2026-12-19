@@ -354,7 +354,8 @@ button:hover { background: var(--white); }
   to   { clip-path: inset(0 0 0 0); }
 }
 
-/* ── 그대시 놀이터 — 베네치아 타자게임 (2026-12-19 v0.10) ─────────── */
+/* ── 그대시 놀이터 — 가라앉는 탑 타자게임 (2026-12-19 v0.10·
+ * 라운드 3 이름 자체화) ────────────────────────────────────── */
 
 /* VT 파란 화면 위 게임 영역 — 마운트는 상대 위치(절대 위치 단어의
  * 기준), 단어 레이어는 overflow 숨김(field 밖으로 나가지 않음).
@@ -366,6 +367,7 @@ button:hover { background: var(--white); }
   border: 1px solid var(--fg-dim); padding: 4px 10px; margin: 6px 0;
   letter-spacing: 1px;
 }
+/* 음소거 토글 + 단어 모드 토글(라운드 3) 공용 — 신규 CSS 0(재사용). */
 .venice-mute { margin-left: 10px; padding: 0 8px; font-size: 14px; }
 .venice-word {
   position: relative; height: 420px; overflow: hidden;
@@ -434,7 +436,7 @@ button:hover { background: var(--white); }
 /* 수위 오버레이 — 필드 하단 고정, 벽돌을 잃을수록 상승(수위 =
  * (BRICK_COUNT−남은)/BRICK_COUNT — js/play.js updateWater가 인라인
  * height 설정, 0.7s ease transition이 차오름을 보간). 반투명 청록
- * 그라데이션 + 물결 상단 테두리 — 베네치아 탑이 물속으로 잠기는
+ * 그라데이션 + 물결 상단 테두리 — 탑이 물속으로 잠기는
  * 연출. 단어 레이어 위(z-index) — 단어가 물에 잠기는 시각. */
 .venice-water {
   position: absolute; left: 0; right: 0; bottom: 0; height: 0;
