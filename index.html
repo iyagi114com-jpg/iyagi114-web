@@ -31,10 +31,15 @@
     </div>
     <div id="modal" hidden></div>
   </div>
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <!-- JS = 압축 빌드 산출물 (2026-12-19 — scripts/minify-js.sh, esbuild
+       --minify --charset=utf8). 원본 js/*.js는 비공개 리포에 유지(빌드
+       입력) — 서버·공개 에셋은 min만 참조한다. 변경 시 min 재실행 후
+       커밋까지 함께한다. -->
+  <script src="js/data.min.js"></script>
+  <script src="js/crypt.min.js"></script>
+  <script src="js/app.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="js/chat-mqtt.js"></script>
-  <script src="js/posts-remote.js"></script>
+  <script src="js/chat-mqtt.min.js"></script>
+  <script src="js/posts-remote.min.js"></script>
 </body>
 </html>
