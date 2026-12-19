@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이야기114 — PC통신 리프로덕션</title>
+  <link rel="stylesheet" href="css/vt.css">
+</head>
+<body>
+  <div id="crt">
+    <div id="screen">
+      <header id="banner">
+        <div class="banner-box" data-href="#/main" title="메인 화면으로">
+          <span class="ansi-y ansi-bold">★</span>
+          <span class="ansi-c ansi-bold banner-title">이야기114 <span class="banner-url">(01410.iyagi114.com)</span></span>
+          <span class="banner-sub">· PC통신 리프로덕션</span>
+          <span class="ansi-g blink banner-online">● ONLINE</span>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <footer id="statusbar">
+        <span>https://01410.iyagi114.com · 2,400bps</span>
+        <span id="sb-clock"></span>
+      </footer>
+      <div id="promptbar">
+        <label for="cmd" class="prompt-label">GO&gt;</label>
+        <input id="cmd" type="text" autocomplete="off" spellcheck="false"
+               placeholder="예: go club · TE31 · 1 (도움말: help)">
+        <span id="cmd-msg" class="dim" role="status"></span>
+      </div>
+    </div>
+    <div id="modal" hidden></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="js/chat-mqtt.js"></script>
+  <script src="js/posts-remote.js"></script>
+</body>
+</html>
