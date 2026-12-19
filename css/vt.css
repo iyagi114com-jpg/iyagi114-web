@@ -200,12 +200,6 @@ table.bbs { width: 100%; border-collapse: collapse; }
 }
 .post .body p { margin: 5px 0; white-space: pre-wrap; }
 
-/* 동호회 카드 */
-.club { border: 1px solid var(--rule); padding: 6px 12px; margin: 8px 0; }
-.club .name { color: var(--white); font-weight: bold; }
-.club .gocode { color: var(--green); margin-left: 10px; }
-.club .members { color: var(--magenta); margin-left: 10px; }
-
 /* 채팅 */
 #chatlog {
   flex: 1; overflow-y: auto; max-height: 52vh; min-height: 200px;
