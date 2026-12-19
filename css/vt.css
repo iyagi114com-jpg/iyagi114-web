@@ -428,3 +428,50 @@ button:hover { background: var(--white); }
   25% { background: var(--red); border-color: var(--red); }
   100% { background: transparent; border-color: var(--fg-dim); opacity: 0.4; }
 }
+
+/* ── 사후 라운드 2(2026-12-19): 크랙·수위 상승·물 잠김 연출 ─────────── */
+
+/* 수위 오버레이 — 필드 하단 고정, 벽돌을 잃을수록 상승(수위 =
+ * (BRICK_COUNT−남은)/BRICK_COUNT — js/play.js updateWater가 인라인
+ * height 설정, 0.7s ease transition이 차오름을 보간). 반투명 청록
+ * 그라데이션 + 물결 상단 테두리 — 베네치아 탑이 물속으로 잠기는
+ * 연출. 단어 레이어 위(z-index) — 단어가 물에 잠기는 시각. */
+.venice-water {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+  z-index: 2; pointer-events: none; overflow: hidden;
+  background: linear-gradient(rgba(64, 197, 208, 0.14),
+              rgba(64, 197, 208, 0.32));
+  transition: height 0.7s ease;
+}
+/* 물결 상단 테두리 — 반원 돌출 반복(물결 능선 감성). */
+.venice-water::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: radial-gradient(circle at 50% 0%,
+              rgba(64, 197, 208, 0.45) 55%, transparent 56%)
+              0 0 / 16px 8px repeat-x;
+}
+
+/* 벽돌 크랙 — 단어가 바닥에 닿는 순간 금이 가는 애니메이션(약 300ms):
+ * ::after에 어두운 금 간 선 2줄(대각 gradient)을 그리고 scaleY로
+ * 번짐 → 이후 .venice-brick-x(brick-break)로 소실. js/play.js
+ * crackBricks가 .vb-crack 부여 → 300ms 후 파손 전환. */
+.vb-crack { position: relative; }
+.vb-crack::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(115deg, transparent 44%, #2e2452 45%, #2e2452 49%,
+      transparent 50%),
+    linear-gradient(60deg, transparent 56%, #2e2452 57%, #2e2452 60%,
+      transparent 61%);
+  animation: vb-crack 0.3s ease-out both;
+}
+@keyframes vb-crack {
+  from { opacity: 0; transform: scaleY(0.3); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+/* 단계 클리어 배너 깜빡임 — DOS 텍스트 모드 감성(원작 = 한메타자교사
+ * DOS). 사이트 전역 .blink(vt.css 상단)과 동일 방식(visibility
+ * 깜빡임)을 전용 이름으로 — 배너 show/hide는 JS 기존 로직 유지. */
+.venice-banner { animation: vb-blink 0.9s steps(2, jump-none) infinite; }
+@keyframes vb-blink { to { visibility: hidden; } }
