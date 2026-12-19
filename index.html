@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>이야기114 — PC통신 리프로덕션</title>
-  <link rel="stylesheet" href="css/vt.css">
+  <!-- 자산 기준 (2026-12-19 사용자 지시): 호스팅(iyagi114.com)은 기본 html
+       (이 파일)+PHP(세션·게시판·사진)만 수신하고, 파생 자산(css·js)은
+       공개 에셋 리포 Pages(iyagi114-web)에서 가져온다 — 단일 사본.
+       배포 순서: 자산(Pages) 선행 → 호스팅 index.html. 갱신 지연은
+       Pages max-age 600 + sw.js 네트워크 우선이 흡수한다. -->
+  <link rel="stylesheet" href="https://iyagi114com-jpg.github.io/iyagi114-web/css/vt.css">
 </head>
 <body>
   <div id="crt">
@@ -34,12 +39,12 @@
   <!-- JS = 압축 빌드 산출물 (2026-12-19 — scripts/minify-js.sh, esbuild
        --minify --charset=utf8). 원본 js/*.js는 비공개 리포에 유지(빌드
        입력) — 서버·공개 에셋은 min만 참조한다. 변경 시 min 재실행 후
-       커밋까지 함께한다. -->
-  <script src="js/data.min.js"></script>
-  <script src="js/crypt.min.js"></script>
-  <script src="js/app.min.js"></script>
+       커밋까지 함께한다. 서빙 출처 = Pages(위 자산 기준 주석). -->
+  <script src="https://iyagi114com-jpg.github.io/iyagi114-web/js/data.min.js"></script>
+  <script src="https://iyagi114com-jpg.github.io/iyagi114-web/js/crypt.min.js"></script>
+  <script src="https://iyagi114com-jpg.github.io/iyagi114-web/js/app.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="js/chat-mqtt.min.js"></script>
-  <script src="js/posts-remote.min.js"></script>
+  <script src="https://iyagi114com-jpg.github.io/iyagi114-web/js/chat-mqtt.min.js"></script>
+  <script src="https://iyagi114com-jpg.github.io/iyagi114-web/js/posts-remote.min.js"></script>
 </body>
 </html>
