@@ -358,8 +358,9 @@ button:hover { background: var(--white); }
 
 /* VT 파란 화면 위 게임 영역 — 마운트는 상대 위치(절대 위치 단어의
  * 기준), 단어 레이어는 overflow 숨김(field 밖으로 나가지 않음).
- * 단어 = 노란색(.vw — 원작 감성), 타겟 하이라이트(.vw-t), 타이핑
- * 진행(.vd), 파괴 폭발 이펙트(.vw-x), 광폭형 피격(.vw-hurt). */
+ * 단어 = 노란색(.vw — 원작 감성), 버퍼 매칭 하이라이트(.vw-t), 타이핑
+ * 진행(.vd — 버퍼 길이만큼 어둡게), 파괴 폭발 이펙트(.vw-x), 광폭형
+ * 피격(.vw-hurt). */
 .play-mount { position: relative; min-height: 560px; margin: 10px 0; }
 .venice-hud {
   border: 1px solid var(--fg-dim); padding: 4px 10px; margin: 6px 0;
@@ -395,3 +396,35 @@ button:hover { background: var(--white); }
   border-top: 1px solid var(--fg-dim); border-bottom: 1px solid var(--fg-dim);
 }
 .venice-panel { margin: 8px 0; }
+
+/* ── 원작 정합 포스트 라운드(2026-12-19): 입력창 + 벽돌 탑 ─────────── */
+
+/* 하단 중앙 입력창 — 표시 전용(회색 상자 + 깜빡이는 커서, 원작 캡처
+ * 감성). 실제 <input>이 아닌 div+커서 문자 — 앱 명령 프롬프트 INPUT과
+ * 키 간섭 회피(js/play.js drawInput 참조). */
+.venice-input {
+  max-width: 340px; min-height: 32px; margin: 8px auto 0;
+  padding: 3px 12px; border: 1px solid var(--gray);
+  background: var(--vt-bg-deep); color: var(--white);
+  text-align: center; font-size: 18px; letter-spacing: 3px;
+}
+.vi-cur { animation: vi-blink 1s steps(1, jump-none) infinite; }
+@keyframes vi-blink { 50% { opacity: 0; } }
+
+/* 벽돌 탑 3×3(9개) — 원작 "탑을 지탱하는 벽돌"(보라색 계열, 그림
+ * 관측치). 단어 바닥 도달 시 위 행부터 파손(탑이 아래로 무너짐).
+ * 수량·파손 순서 조정 여지 = js/play.js BRICK_COUNT/drawBricks. */
+.venice-bricks {
+  display: grid; grid-template-columns: repeat(3, 36px);
+  gap: 3px; justify-content: center; margin: 10px 0 2px;
+}
+.venice-brick {
+  width: 36px; height: 15px; border-radius: 2px;
+  background: #8677c9; border: 1px solid #c9bef0;
+}
+/* 파손 — 붉게 번쩍이다가 색 소실(윤곽만 잔존). */
+.venice-brick-x { animation: brick-break 0.5s ease-out forwards; }
+@keyframes brick-break {
+  25% { background: var(--red); border-color: var(--red); }
+  100% { background: transparent; border-color: var(--fg-dim); opacity: 0.4; }
+}
