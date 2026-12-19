@@ -401,34 +401,38 @@ button:hover { background: var(--white); }
 
 /* ── 원작 정합 포스트 라운드(2026-12-19): 입력창 + 벽돌 탑 ─────────── */
 
-/* 하단 중앙 입력창 — 표시 전용(회색 상자 + 깜빡이는 커서, 원작 캡처
- * 감성). 실제 <input>이 아닌 div+커서 문자 — 앱 명령 프롬프트 INPUT과
- * 키 간섭 회피(js/play.js drawInput 참조). */
+/* 하단 중앙 입력창 — 실제 입력 태그(readonly + 자동 포커스 — 라운드 4
+ * 사용자 지시). 폭 340→240px 축소("너무 넓어") + 텍스트 중앙 정렬.
+ * 커서 = 네이티브 caret(포커스 시 점멸). 값은 버퍼 모델이 동기화
+ * (js/play.js drawInput — readonly라 네이티브 삽입 없음). */
 .venice-input {
-  max-width: 340px; min-height: 32px; margin: 8px auto 0;
+  display: block; box-sizing: border-box;
+  width: 240px; max-width: 90%; min-height: 32px; margin: 8px auto 0;
   padding: 3px 12px; border: 1px solid var(--gray);
   background: var(--vt-bg-deep); color: var(--white);
-  text-align: center; font-size: 18px; letter-spacing: 3px;
+  text-align: center; font-family: inherit; font-size: 18px;
+  letter-spacing: 3px; caret-color: var(--white); outline: none;
 }
-.vi-cur { animation: vi-blink 1s steps(1, jump-none) infinite; }
-@keyframes vi-blink { 50% { opacity: 0; } }
 
-/* 벽돌 탑 3×3(9개) — 원작 "탑을 지탱하는 벽돌"(보라색 계열, 그림
- * 관측치). 단어 바닥 도달 시 위 행부터 파손(탑이 아래로 무너짐).
- * 수량·파손 순서 조정 여지 = js/play.js BRICK_COUNT/drawBricks. */
+/* 벽돌 한 줄(라운드 4 레이아웃 — 사용자 지시: "하줄로 중앙 정렬,
+ * 무채색"). 입력창 아래 중앙·총폭 240px 동일선상 — 벽돌은 flex:1
+ * 균등 분배(수량 = js/play.js BRICK_COUNT 조정 1줄, 물 상승은
+ * 1/BRICK_COUNT 동일). 단어 바닥 도달 시 왼쪽부터 파손(금 간 벽돌로
+ * 영구 잔존). */
 .venice-bricks {
-  display: grid; grid-template-columns: repeat(3, 36px);
-  gap: 3px; justify-content: center; margin: 10px 0 2px;
+  display: flex; gap: 3px; width: 240px; max-width: 90%;
+  margin: 8px auto 2px;
 }
 .venice-brick {
-  width: 36px; height: 15px; border-radius: 2px;
-  background: #8677c9; border: 1px solid #c9bef0;
+  flex: 1 1 0; height: 12px; border-radius: 2px;
+  background: #7a7a7a; border: 1px solid var(--gray);
 }
-/* 파손 — 붉게 번쩍이다가 색 소실(윤곽만 잔존). */
+/* 금 간 벽돌(라운드 4 — 영구): 붉게 번쩍이다가 어두운 금 간 상태로
+ * 정착(소실 없음 — 크랙 선 .vb-crack::after가 함께 영구 잔존). */
 .venice-brick-x { animation: brick-break 0.5s ease-out forwards; }
 @keyframes brick-break {
   25% { background: var(--red); border-color: var(--red); }
-  100% { background: transparent; border-color: var(--fg-dim); opacity: 0.4; }
+  100% { background: #3a3a42; border-color: var(--fg-dim); }
 }
 
 /* ── 사후 라운드 2(2026-12-19): 크랙·수위 상승·물 잠김 연출 ─────────── */
@@ -455,15 +459,16 @@ button:hover { background: var(--white); }
 
 /* 벽돌 크랙 — 단어가 바닥에 닿는 순간 금이 가는 애니메이션(약 300ms):
  * ::after에 어두운 금 간 선 2줄(대각 gradient)을 그리고 scaleY로
- * 번짐 → 이후 .venice-brick-x(brick-break)로 소실. js/play.js
- * crackBricks가 .vb-crack 부여 → 300ms 후 파손 전환. */
+ * 번짐 → 이후 .venice-brick-x(brick-break)로 금 간 벽돌 정착(선과
+ * 함께 영구 잔존 — 라운드 4). js/play.js crackBricks가 .vb-crack
+ * 부여 → 300ms 후 brick-x 전환(크랙 선 유지). */
 .vb-crack { position: relative; }
 .vb-crack::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(115deg, transparent 44%, #2e2452 45%, #2e2452 49%,
+    linear-gradient(115deg, transparent 44%, #26262e 45%, #26262e 49%,
       transparent 50%),
-    linear-gradient(60deg, transparent 56%, #2e2452 57%, #2e2452 60%,
+    linear-gradient(60deg, transparent 56%, #26262e 57%, #26262e 60%,
       transparent 61%);
   animation: vb-crack 0.3s ease-out both;
 }
