@@ -154,11 +154,27 @@ table.bbs { width: 100%; border-collapse: collapse; }
    선택자 우선순위: .post .body p(margin 5px)를 이겨야 한다. */
 .post .body p.srcline { margin: 2em 0 0; }
 
-/* 사진 블록 (2026-12-19 사진 라운드) — 상세 본문 아래. .post 감성
-   (보더 토큰 var(--fg-dim) 재사용)·세로 스택. 클릭 = 새 탭 원본. */
+/* 사진 블록 (2026-12-19 사진 라운드·자리예약 개정) — 상세 본문 아래.
+   .post 감성(보더 토큰 var(--fg-dim) 재사용)·세로 스택. 클릭 = 새 탭
+   원본. 자리예약 (사용자: "높이에 대한 공간을 잡아 놓고", "로딩중임을
+   표시하고, border는 표시하지 마"): 치수 저장분 = 템플릿 인라인
+   aspect-ratio로 정확 예약, 레거시(치수 없음) = 최소높이 폴백. 테두
+   리는 로드 완료(img[src]) 후에만 — 로딩 중에는 테두리가 "사이즈를
+   이미 아는 것"처럼 보여 제외. 로딩 표시 = 앵커 [data-loading]의
+   ::after("사진 로딩중…"). 자막(.phcap) = 원본 파일명·치수·용량. */
 .photos { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.photos a { display: block; }
-.photos img { max-width: 100%; height: auto; border: 1px solid var(--fg-dim); }
+.photos .ph { margin: 0; }
+.photos a { display: block; position: relative; }
+.photos img { max-width: 100%; height: auto; }
+.photos img[src] { border: 1px solid var(--fg-dim); }
+.photos a[data-loading] img:not([src]) { background: #10102a; }
+.photos a[data-loading] img:not([src]):not([data-w]) { min-height: 120px; }
+.photos a[data-loading]::after {
+  content: "사진 로딩중…"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fg-dim); pointer-events: none;
+}
+.phcap { margin: 4px 0 0; font-size: 0.8em; }
 
 /* 방장 명령어 가이드 — 방장 전용 패널의 명령어 목록 */
 .owner-guide .cmdlist { list-style: none; margin: 4px 0; padding: 0; }
