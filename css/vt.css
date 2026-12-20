@@ -528,47 +528,53 @@ button:hover { background: var(--white); }
 /* 무대 — 원근(perspective) 아래 큐브 슬롯을 중앙 정렬. 궤적은 슬롯
  * (dice-toss 애니메이션), 큐브 회전은 자식 .dice-die 트랜지션(역할
  * 분리 — 충돌 없음). DOM은 js/play.js diceStart가 그린다(단일
- * 메커니즘 — CSS는 레이아웃만 보유). */
+ * 메커니즘 — CSS는 레이아웃만 보유). 큐브 2배(라운드 12 후속 —
+ * 사용자 "주사위를 좀더 크게 해줘. 한 2배 정도로"): 64→128px,
+ * 파생 값(원근 1280·궤적·점 22px·무대 높이) 비례 스케일 — 체감
+ * 3D 비율 불변. */
 .dice-stage {
-  display: flex; gap: 28px; justify-content: center; align-items: center;
-  min-height: 180px; margin: 10px 0;
+  display: flex; gap: 36px; justify-content: center; align-items: center;
+  min-height: 300px; margin: 10px 0;
   border: 1px dashed var(--fg-dim); background: var(--vt-bg-deep);
-  perspective: 640px;
+  perspective: 1280px;
 }
-.dice-slot { width: 64px; height: 64px; }
-/* 던지기 궤적 — 들어올렸다 착지(빌더 재량 연출 — 설계 §남은 것). */
+.dice-slot { width: 128px; height: 128px; }
+/* 던지기 궤적 — 들어올렸다 착지(빌더 재량 연출 — 설계 §남은 것).
+ * 상승폭 = 큐브 높이의 약 0.7배(무대 높이 300이 궤적 정점도
+ * 감싸도록 — 잘림 없음). */
 .dice-slot-toss { animation: dice-toss 0.95s ease-out; }
 @keyframes dice-toss {
   0% { transform: translateY(0); }
-  35% { transform: translateY(-52px); }
-  70% { transform: translateY(-10px); }
+  35% { transform: translateY(-88px); }
+  70% { transform: translateY(-18px); }
   100% { transform: translateY(0); }
 }
-/* 큐브 — preserve-3d + 면 6개. 회전 트랜지션이 굴림(면 배치는 전통
- * 주사위 — 앞=1 뒤=6 오른=3 왼=4 윗=2 아래=5, 맞은 면 합 7). 착지
- * 회전각 매핑은 js/play.js DICE_LAND(역회전 + 무작위 풀 회전). */
+/* 큐브 — preserve-3d + 면 6개(128px). 회전 트랜지션이 굴림(면
+ * 배치는 전통 주사위 — 앞=1 뒤=6 오른=3 왼=4 윗=2 아래=5, 맞은
+ * 면 합 7). 착지 회전각 매핑은 js/play.js DICE_LAND(역회전 +
+ * 무작위 풀 회전). 면 translateZ = 큐브 절반(64px). */
 .dice-die {
-  position: relative; width: 64px; height: 64px;
+  position: relative; width: 128px; height: 128px;
   transform-style: preserve-3d;
   transition: transform 0.9s cubic-bezier(0.3, 0.72, 0.36, 1);
 }
 .dice-face {
   position: absolute; inset: 0;
   display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-  padding: 7px; border-radius: 9px;
+  padding: 14px; border-radius: 18px;
   background: var(--br-gray); border: 1px solid var(--gray);
-  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
 }
-.dice-face.f1 { transform: translateZ(32px); }
-.dice-face.f6 { transform: rotateY(180deg) translateZ(32px); }
-.dice-face.f3 { transform: rotateY(90deg) translateZ(32px); }
-.dice-face.f4 { transform: rotateY(-90deg) translateZ(32px); }
-.dice-face.f2 { transform: rotateX(90deg) translateZ(32px); }
-.dice-face.f5 { transform: rotateX(-90deg) translateZ(32px); }
+.dice-face.f1 { transform: translateZ(64px); }
+.dice-face.f6 { transform: rotateY(180deg) translateZ(64px); }
+.dice-face.f3 { transform: rotateY(90deg) translateZ(64px); }
+.dice-face.f4 { transform: rotateY(-90deg) translateZ(64px); }
+.dice-face.f2 { transform: rotateX(90deg) translateZ(64px); }
+.dice-face.f5 { transform: rotateX(-90deg) translateZ(64px); }
 /* 점 — 전통 배치(맞은 면 합 7). 셀 번호는 js/play.js DICE_PIPS의
  * 그리드 셀(행 우선 1~9)과 일치 — 양쪽 동시 변경 금지. */
 .dice-pip {
-  width: 11px; height: 11px; border-radius: 50%;
+  width: 22px; height: 22px; border-radius: 50%;
   background: #26262e; place-self: center;
 }
 .dp-1 { grid-area: 1 / 1; } .dp-2 { grid-area: 1 / 2; }
