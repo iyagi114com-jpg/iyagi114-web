@@ -590,20 +590,15 @@ button:hover { background: var(--white); }
 .dice-controls { margin: 8px 0; text-align: center; }
 .dice-count { margin-right: 12px; }
 
-/* ── 딜 카드 (2026-12-20 라운드 13 알뜰구매) ──
- * 요약+판매 링크+[기간한정 D-N]·[수량한정] 배지+종료 도장. 정렬 =
- * 활성 상단/종료 하단(js/deals.js). 테두리 = .post(1px --fg-dim)
- * 계열 감성 — 종료 = 디밍+점선 테두리+빨강 도장. */
-.deal-card {
-  border: 1px solid var(--fg-dim); padding: 10px 14px; margin: 10px 0;
-}
-.deal-card.ended { opacity: 0.62; border-style: dotted; }
-.deal-head { margin-bottom: 4px; }
-.deal-head a, .deal-meta a { color: var(--cyan); }
+/* ── 딜 시트 (2026-12-20 라운드 13-b 알뜰구매 — 사용자 지시:
+ * 알구몬 Sheet 준용) ── 목록 = 번호·상품·가격·판매처·마감·등록
+ * 열 표(table.bbs 재사용, 행 클릭 = 상세 #/deals/<id>), 상세 =
+ * 요약·에디터 이미지·판매 링크(새 탭). 종료 = 행 디밍+빨강
+ * 도장. 가격/판매처 클래스는 표 셀(td)과 상세 DIV 공용. */
+.bbs tr.ended { opacity: 0.62; }
 .deal-vendor { color: var(--green); }
 .deal-price { color: var(--yellow); font-weight: bold; }
 .deal-summary { color: var(--fg); margin: 4px 0; }
-.deal-meta { margin-top: 4px; }
 .deal-badge {
   border: 1px solid var(--magenta); color: var(--magenta);
   padding: 0 5px; margin-right: 6px; font-size: 12px;
@@ -612,6 +607,14 @@ button:hover { background: var(--white); }
   border: 2px solid var(--red); color: var(--red);
   padding: 0 6px; margin-right: 6px; font-weight: bold;
 }
+.deal-imgs { margin: 8px 0; }
+.deal-imgs a { margin-right: 6px; }
+.deal-imgs img {
+  max-width: 170px; max-height: 170px; vertical-align: top;
+  border: 1px solid var(--fg-dim);
+}
+.deal-links { margin-top: 6px; }
+.deal-links a { color: var(--cyan); margin-right: 10px; }
 
 /* ── 관리자 페이지 (2026-12-20 라운드 13) — 목록 관리 열 ── */
 .bbs td.ada { white-space: nowrap; }
