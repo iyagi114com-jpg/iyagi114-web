@@ -293,6 +293,10 @@ button:hover { background: var(--white); }
 .loginbox .row { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
 .loginbox .row label { width: 12ch; flex-shrink: 0; white-space: nowrap; color: var(--white); }
 .loginbox .row input { flex: 1; min-width: 0; }
+/* 자동로그인 체크 행(라운드 13-c 후속) — 체크 상자는 flex:1 변형
+   제외(늘어나지 않음), 라벨은 단어 폭. */
+.loginbox .auto-row label { width: auto; margin-right: 8px; }
+.loginbox .auto-row input[type=checkbox] { flex: none; width: auto; accent-color: var(--yellow); }
 .loginbox .actions { margin-top: 14px; text-align: center; }
 
 /* 상태바 · GO 프롬프트 */
