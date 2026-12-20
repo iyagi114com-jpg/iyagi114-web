@@ -392,6 +392,17 @@ button:hover { background: var(--white); }
   position: relative; height: 420px; overflow: hidden;
   border: 1px dashed var(--fg-dim); background: var(--vt-bg-deep);
 }
+/* 모바일 fit(라운드 10 — 사용자 지시: "스크롤이 입력창이 키보드
+ * 위치를 안 가리게 딱 올라가야할듯") — 포인터 코우스(터치) 기기
+ * 에서 게임면을 뷰포트에 맞춘다. 실제 높이는 js/play.js fitField가
+ * visualViewport 기준으로 인라인 주입(단일 메커니즘) — 아래 두 값은
+ * JS 적용 전 폴백(필드 = 절대 하한 FLOOR_H와 동일, 마운트 = 560px
+ * 최소높이 해제 — fit 공간 왜곡 방지). 데스크톱(코우스 미스)은
+ * 위 420px 고정 그대로. */
+@media (pointer: coarse) {
+  .play-mount { min-height: 0; }
+  .venice-word { height: 140px; }
+}
 .vw {
   position: absolute; left: 0; top: 0; white-space: nowrap;
   color: var(--yellow); font-size: 21px; letter-spacing: 2px;
