@@ -130,6 +130,9 @@ table.bbs { width: 100%; border-collapse: collapse; }
 .bbs th {
   color: var(--yellow); font-weight: normal; text-align: left;
   border-bottom: 1px solid var(--fg-dim); padding: 3px 6px;
+  white-space: nowrap;   /* "번호" 헤더 2줄 개행 방지(라운드 13-c
+                           * 사용자 보고 — td.n 4ch보다 헤더가 넓어
+                           * 열이 자연 확장된다) */
 }
 .bbs td { border-bottom: 1px dotted var(--rule); padding: 4px 6px; }
 .bbs td.n { color: var(--gray); width: 4ch; }
