@@ -260,6 +260,9 @@ button {
   border: 1px solid var(--fg-dim); font: inherit; padding: 2px 12px; cursor: pointer;
 }
 button:hover { background: var(--white); }
+/* 중복 제출 가드 중 (2026-12-20 라운드 13-e) — 비활성 버튼 흐림 */
+button[disabled] { opacity: 0.55; cursor: default; }
+button[disabled]:hover { background: var(--fg); }
 
 /* 자유게시판 글쓰기 폼 */
 .wform { display: flex; flex-direction: column; gap: 6px; }
