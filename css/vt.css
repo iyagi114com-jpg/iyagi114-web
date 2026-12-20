@@ -359,6 +359,16 @@ button:hover { background: var(--white); }
     overflow: hidden; text-overflow: ellipsis;
   }
   .bbs td.d { grid-area: 2 / 2 / 3 / 3; justify-self: end; color: var(--gray); font-size: 14px; }
+
+  /* 딜 시트 — 6열 표는 위 2행 그리드 변형(4열 가정)이 깨뜨린다 →
+   * 표 유지 + min-width + .deal-scroll 가로 스크롤(시트 감성,
+   * 라운드 13-b 사용자 보고 "모바일 리스트 깨짐"). */
+  .deal-scroll { overflow-x: auto; }
+  table.bbs.deal-sheet { display: table; min-width: 640px; }
+  table.bbs.deal-sheet thead { display: table-header-group; }
+  table.bbs.deal-sheet tbody { display: table-row-group; }
+  table.bbs.deal-sheet tbody tr { display: table-row; }
+  table.bbs.deal-sheet td { border-bottom: 1px dotted var(--rule); }
 }
 
 /* ── 화면 등장 효과 (블라인드 — 위→아래 뚝뚝 끊기며 공개) ───────── */
@@ -598,6 +608,17 @@ button:hover { background: var(--white); }
 .bbs tr.ended { opacity: 0.62; }
 .deal-vendor { color: var(--green); }
 .deal-price { color: var(--yellow); font-weight: bold; }
+/* 가격 셀 — 크론 price가 긴 다중 행가일 수 있다:span 클램프(3줄)
+ * + 전체는 td title 툴팁. 열폭 = 상품 40% 확보(타이틀 압축 방지,
+ * 라운드 13-b 사용자 보고 "리스트 페이지 깨짐"). */
+.deal-sheet td:nth-child(2) { width: 40%; }
+.deal-sheet td:nth-child(3) { width: 26%; }
+.deal-sheet td:nth-child(4) { width: 17%; }
+.deal-sheet td:nth-child(5) { white-space: nowrap; }
+.deal-sheet td.deal-price > span {
+  display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
 .deal-summary { color: var(--fg); margin: 4px 0; }
 .deal-badge {
   border: 1px solid var(--magenta); color: var(--magenta);
