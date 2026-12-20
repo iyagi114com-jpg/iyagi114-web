@@ -481,22 +481,20 @@ button:hover { background: var(--white); }
 
 /* 수위 오버레이 — 필드 하단 고정, 벽돌을 잃을수록 상승(수위 =
  * (BRICK_COUNT−남은)/BRICK_COUNT — js/play.js updateWater가 인라인
- * height 설정, 0.7s ease transition이 차오름을 보간). 반투명 청록
- * 그라데이션 + 물결 상단 테두리 — 탑이 물속으로 잠기는
- * 연출. 단어 레이어 위(z-index) — 단어가 물에 잠기는 시각. */
+ * height 설정, 0.7s ease transition이 차오름을 보간). 단어 레이어 위
+ * (z-index) — 단어가 물에 잠기는 시각. 라운드 11 사용자 지시:
+ * "그라데이션 효과 넣지마. 그냥 단색으로 해. 덜튀게. 식별만 되면
+ * 됨" — 세로 그라데이션+물결 돌출 대신 단색 면+평면 수위선. */
 .venice-water {
   position: absolute; left: 0; right: 0; bottom: 0; height: 0;
   z-index: 2; pointer-events: none; overflow: hidden;
-  background: linear-gradient(rgba(64, 197, 208, 0.14),
-              rgba(64, 197, 208, 0.32));
+  background: rgba(64, 197, 208, 0.22);
   transition: height 0.7s ease;
 }
-/* 물결 상단 테두리 — 반원 돌출 반복(물결 능선 감성). */
+/* 수위선 — 평면 2px 상단 테두리(식별만 — 라운드 11 "덜튀게"). */
 .venice-water::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
-  background: radial-gradient(circle at 50% 0%,
-              rgba(64, 197, 208, 0.45) 55%, transparent 56%)
-              0 0 / 16px 8px repeat-x;
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: rgba(64, 197, 208, 0.5);
 }
 
 /* 벽돌 크랙 — 단어가 바닥에 닿는 순간 금이 가는 애니메이션(약 300ms):
