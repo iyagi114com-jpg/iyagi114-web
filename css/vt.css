@@ -431,6 +431,18 @@ button:hover { background: var(--white); }
 
 /* ── 원작 정합 포스트 라운드(2026-12-19): 입력창 + 벽돌 탑 ─────────── */
 
+/* 입력 에코 라벨(라운드 11 — 사용자 지시: "글자를 쓰면 어떻게
+ * 씌여지는 지 별도 text 라벨에 보여줘") — 입력창 바로 위 한 줄에
+ * 입력 원명을 실시간 표시(조립 중 프리에딧 포함). 어두운 보조
+ * 색·고정 최소 높이(빈 값도 줄 유지 — 타이핑 시 레이아웃 점프
+ * 방지)·한 줄 잘림. 내용은 js/play.js drawEcho가 그린다(단일
+ * 메커니즘 — 라운드 10 fit과 동일: CSS는 레이아웃만 보유). */
+.venice-echo {
+  min-height: 20px; margin: 6px auto 0; max-width: 90%;
+  overflow: hidden; white-space: pre;
+  color: var(--fg-dim); font-size: 14px; text-align: center;
+}
+
 /* 하단 중앙 입력창 — 실제 입력 태그(자동 포커스 — 라운드 4 사용자
  * 지시). 폭 340→240px 축소("너무 넓어") + 텍스트 중앙 정렬.
  * 커서 = 네이티브 caret(포커스 시 점멸). 값은 버퍼 모델이 동기화
