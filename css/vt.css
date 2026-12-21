@@ -14,13 +14,108 @@
   --gray: #aaaaaa;
   --br-gray: #d8d8d8;
   --rule: #3434b4;
+  /* 개인설정 스킨·노이즈가 덮어쓰는 면(2026-12-22 라운드 13-p) —
+   * 베젤·테두리·글로우·모달 잉크·스캔라인 잉크·호버 워시. 하드코딩
+   * 제거분: body 배경·#crt::after·#screen 테두리/그림자·#modal·
+   * .bbs 호버·사진 로딩 칩. */
+  --bezel: #14141c;
+  --screen-border: #2a2a6a;
+  --screen-glow: 0 0 40px rgba(40, 40, 160, 0.55);
+  --screen-inset: inset 0 0 60px rgba(0, 0, 40, 0.5);
+  --modal-ink: rgba(0, 0, 48, 0.55);
+  --noise-ink: rgba(0, 0, 0, 0.16);
+  --hover-wash: rgba(200, 200, 255, 0.12);
 }
+
+/* ── 개인설정 화면 스킨 (2026-12-22 라운드 13-p 사용자 지시:
+ * "클래식(파란)/흰색/옅은회색/다크모드 중 선택, 기본값 클래식" +
+ * "선택한 배경색에 따라서 폰트색도 적절하게 변경") ───────────────
+ * html[data-skin] 4종 — 기본(classic) = 위 :root(무속성). 폰트색
+ * (--fg/--fg-dim/--white 등)은 배경과 한 세트로 정의한다: 밝은
+ * 배경 위 강조 잉크(--white)는 짙은색으로 반전된다. 노이즈 라인
+ * (#crt::after 스캔라인)은 data-noise="0"으로 스킨과 독립 토글.
+ * 커튼(등장 효과)은 clip-path 무색 방식이라 변수와 자동 연동. */
+html[data-skin="white"] {
+  --vt-bg: #ffffff;
+  --vt-bg-deep: #eef1f4;
+  --fg: #23272b;
+  --fg-dim: #6b7278;
+  --white: #101214;
+  --yellow: #9a7a00;
+  --green: #00731f;
+  --cyan: #0059b3;
+  --red: #c40000;
+  --magenta: #a4009a;
+  --gray: #7d838a;
+  --br-gray: #3a3f44;
+  --rule: #c6ccd2;
+  --bezel: #b9c0c7;
+  --screen-border: #8d949b;
+  --screen-glow: 0 0 24px rgba(90, 100, 110, 0.35);
+  --screen-inset: inset 0 0 40px rgba(120, 130, 140, 0.18);
+  --modal-ink: rgba(70, 80, 90, 0.45);
+  --noise-ink: rgba(0, 0, 0, 0.06);
+  --hover-wash: rgba(0, 0, 0, 0.07);
+}
+html[data-skin="gray"] {
+  --vt-bg: #d7d9db;
+  --vt-bg-deep: #c3c6c9;
+  --fg: #26282a;
+  --fg-dim: #5c6165;
+  --white: #141618;
+  --yellow: #8a6a00;
+  --green: #006b25;
+  --cyan: #004f9e;
+  --red: #b00000;
+  --magenta: #8f0087;
+  --gray: #6e747a;
+  --br-gray: #33373b;
+  --rule: #a9aeb3;
+  --bezel: #7e8489;
+  --screen-border: #666b70;
+  --screen-glow: 0 0 24px rgba(60, 65, 70, 0.4);
+  --screen-inset: inset 0 0 40px rgba(70, 75, 80, 0.2);
+  --modal-ink: rgba(50, 54, 58, 0.5);
+  --noise-ink: rgba(0, 0, 0, 0.09);
+  --hover-wash: rgba(0, 0, 0, 0.08);
+}
+html[data-skin="dark"] {
+  --vt-bg: #17181d;
+  --vt-bg-deep: #101116;
+  --fg: #c7c9ce;
+  --fg-dim: #7c8089;
+  --white: #f2f3f5;
+  --yellow: #e6e66e;
+  --green: #6cf06c;
+  --cyan: #6ee7ef;
+  --red: #f07070;
+  --magenta: #ef6ee0;
+  --gray: #9aa0a6;
+  --br-gray: #d0d3d7;
+  --rule: #33363e;
+  --bezel: #0a0b0e;
+  --screen-border: #34373e;
+  --screen-glow: 0 0 40px rgba(0, 0, 0, 0.6);
+  --screen-inset: inset 0 0 60px rgba(0, 0, 0, 0.45);
+  --modal-ink: rgba(0, 0, 0, 0.6);
+  --noise-ink: rgba(255, 255, 255, 0.05);
+  --hover-wash: rgba(255, 255, 255, 0.07);
+}
+html[data-noise="0"] #crt::after { display: none; }
+
+/* 개인설정 행 — 라디오/체크 라벨 정렬 + 비밀번호 입력 폭 (13-p) */
+.set-row { margin: 6px 0; }
+.set-row label {
+  display: flex; gap: 8px; align-items: center; cursor: pointer;
+}
+.set-row .set-lbl { display: block; color: var(--white); margin-bottom: 2px; }
+.set-row input[type="password"] { width: 24ch; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 
 body {
-  background: #14141c;
+  background: var(--bezel);
   color: var(--fg);
   font-family: "D2Coding", "Nanum Gothic Coding", "Courier New", Courier, monospace;
   font-size: 18px; /* 2026-12-12: 전반 1.2배 (기존 15px) */
@@ -32,7 +127,8 @@ body {
 #crt::after {
   content: "";
   position: fixed; inset: 0; pointer-events: none; z-index: 50;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, var(--noise-ink) 0 1px,
+              transparent 1px 3px);
 }
 
 #screen {
@@ -42,8 +138,8 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--vt-bg);
-  border: 2px solid #2a2a6a;
-  box-shadow: 0 0 40px rgba(40, 40, 160, 0.55), inset 0 0 60px rgba(0, 0, 40, 0.5);
+  border: 2px solid var(--screen-border);
+  box-shadow: var(--screen-glow), var(--screen-inset);
   padding: 10px 14px 8px;
 }
 
@@ -140,7 +236,7 @@ table.bbs { width: 100%; border-collapse: collapse; }
 .bbs td.w { color: var(--green); white-space: nowrap; }
 .bbs td.d { color: var(--magenta); white-space: nowrap; }
 .bbs tbody tr { cursor: pointer; }  /* 행 전체 클릭 → 상세 */
-.bbs tr:hover td { background: rgba(200, 200, 255, 0.12); }
+.bbs tr:hover td { background: var(--hover-wash); }
 
 /* 게시판 페이저 */
 .pager { margin: 10px 0; text-align: center; }
@@ -182,7 +278,7 @@ table.bbs { width: 100%; border-collapse: collapse; }
    ID 이김 — #view .photos a:hover(1,2,1)로 능가. */
 #view .photos a:hover { background: transparent; }
 .photos img { max-width: 100%; height: auto; }
-.photos a[data-loading] img:not([src]) { background: #10102a; }
+.photos a[data-loading] img:not([src]) { background: var(--vt-bg-deep); }
 .photos a[data-loading] img:not([src]):not([data-w]) { min-height: 120px; }
 .photos a[data-loading]::after {
   content: "사진 로딩중…"; position: absolute; inset: 0;
@@ -323,7 +419,7 @@ button[disabled]:hover { background: var(--fg); }
 #modal {
   position: fixed; inset: 0; z-index: 60;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(0, 0, 48, 0.55);
+  background: var(--modal-ink);
 }
 #modal[hidden] { display: none; }
 #modal .box {
