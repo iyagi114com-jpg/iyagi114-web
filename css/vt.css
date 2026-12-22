@@ -758,7 +758,7 @@ button[disabled]:hover { background: var(--fg); }
 }
 /* 도트 스프라이트(13-q 후속 — 사용자: "도트 이미지같은 것으로라도
  * 표시") — 네이티브 16×16 PNG를 정수 배율(64px)로 확대,
- * pixelated로 도트 감성 유지. 생성기 = scripts/gen-mole-sprites.
+ * pixelated로 도트 감성 유지. 생성기 = scripts/gen-dot-sprites.
  * py(산출 img/mole-*.png — 에셋 리포·FTP 양 호스트 동봉). 클릭은
  * 구멍이 수신(pointer-events 없음 — 위임이 closest로 처리). */
 .mole-art {
@@ -788,6 +788,57 @@ button[disabled]:hover { background: var(--fg); }
 .mole-controls { margin: 8px 0; text-align: center; }
 /* 게임 오버 패널 — 점수 + 다시 시작(인라인). */
 .mole-over { margin: 8px 0; text-align: center; color: var(--white); }
+
+/* ── 숫자야구 (라운드 13-q 후속3 — 2026-12-22) ─────────────────────── */
+
+/* 도트 장식 아이콘(야구공·배트) — 정수 배율 pixelated(두더지
+ * 스프라이트 관례). DOM은 js/play.js nbStart가 그린다(단일
+ * 메커니즘 — CSS는 레이아웃만 보유). */
+.nb-ico {
+  width: 20px; height: 20px; vertical-align: middle;
+  image-rendering: pixelated;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+.nb-ico-lg { width: 32px; height: 32px; }
+.nb-info {
+  border: 1px solid var(--fg-dim); padding: 4px 10px; margin: 6px 0;
+  letter-spacing: 1px;
+}
+/* 슬롯 3칸 — 빈 칸은 점선+보조색 "□", 채워지면 노랑 강조. */
+.nb-slots {
+  display: flex; gap: 10px; justify-content: center; margin: 12px 0;
+}
+.nb-slot {
+  width: 56px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--fg-dim); background: var(--vt-bg-deep);
+  color: var(--fg-dim); font-size: 30px;
+}
+.nb-slot.nb-filled { border-color: var(--yellow); color: var(--yellow); }
+/* 힌트 문구(스트라이크 시 배트 아이콘 동봉은 JS가 innerHTML). */
+.nb-msg {
+  min-height: 26px; margin: 6px 0; text-align: center;
+  color: var(--yellow); letter-spacing: 1px; font-weight: bold;
+}
+/* 키패드 — 0~9 + ←(지움) + 확인(제출). 6열 2행, 중앙 정렬. */
+.nb-keypad {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+  max-width: 420px; margin: 10px auto;
+}
+/* 기록표 — 시도 로그(최신 위). S행 빨강·B행 시안·OUT 보조색.
+ * 빈 표는 숨김(레이아웃 점프 방지). */
+.nb-log { max-width: 420px; margin: 10px auto; }
+.nb-log:empty { display: none; }
+.nb-row {
+  display: flex; gap: 10px; padding: 3px 6px;
+  border-bottom: 1px dotted var(--rule);
+}
+.nb-try { color: var(--fg-dim); min-width: 24px; }
+.nb-guess { letter-spacing: 2px; }
+.nb-res-s { color: var(--red); font-weight: bold; }
+.nb-res-b { color: var(--cyan); }
+.nb-res-out { color: var(--fg-dim); }
+.nb-over { margin: 8px 0; text-align: center; color: var(--white); }
 
 /* ── 딜 시트 (2026-12-20 라운드 13-b 알뜰구매 — 사용자 지시:
  * 알구몬 Sheet 준용) ── 목록 = 번호·상품·가격·등록 열 표
