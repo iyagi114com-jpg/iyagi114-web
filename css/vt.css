@@ -185,13 +185,14 @@ body {
 .banner-box[data-href] { cursor: pointer; }
 .banner-title { letter-spacing: 2px; }
 .banner-url { font-size: 0.8em; font-weight: normal; letter-spacing: 0; }
-.banner-online { margin-left: auto; white-space: nowrap; }
 /* 배너 [설정] (2026-12-22 라운드 13-p 사용자: "개인설정은
  * 로그인이 되면, 상단의 ONLINE 부분에 넣어줘, 그냥 [설정]
  * 이렇게") — 로그인 시에만 노출(app.js render가 hidden 토글).
  * 클릭은 문서 단위 [data-href] 위임이 처리(배너 메인 이동보다
- * 내부 요소가 우선 — closest()). */
-.banner-set { white-space: nowrap; }
+ * 내부 요소가 우선 — closest()). 후속4: 깜빡이는 ● ONLINE
+ * 제거(사용자: "그냥 [설정] 만 남겨줘") — 우측 정렬
+ * (margin-left:auto)은 [설정]이 승계. */
+.banner-set { margin-left: auto; white-space: nowrap; }
 .banner-set a { color: inherit; text-decoration: none; }
 .banner-set a:hover { text-decoration: underline; }
 
