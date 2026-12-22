@@ -25,6 +25,11 @@
   --modal-ink: rgba(0, 0, 48, 0.55);
   --noise-ink: rgba(0, 0, 0, 0.16);
   --hover-wash: rgba(200, 200, 255, 0.12);
+  /* 주사위 점 잉크 (2026-12-22 라운드 13-p 후속3) — 면 배경은
+   * var(--br-gray)(밝은 스킨에서는 진그레이)라 점이 하드코딩
+   * 검정(#26262e)이면 묻힌다. 사용자: "차라리 밝은 회색으로
+   * 하지" — 밝은 스킨(흰색·옅은회색)만 밝은 회색으로 재정의. */
+  --dice-pip: #26262e;
 }
 
 /* ── 개인설정 화면 스킨 (2026-12-22 라운드 13-p 사용자 지시:
@@ -56,6 +61,7 @@ html[data-skin="white"] {
   --modal-ink: rgba(70, 80, 90, 0.45);
   --noise-ink: rgba(0, 0, 0, 0.06);
   --hover-wash: rgba(0, 0, 0, 0.07);
+  --dice-pip: #c9ccd0;
 }
 html[data-skin="gray"] {
   /* 팔레트 개정(2026-12-22 사용자: "옅은회색은 더 옅게 — 지금의
@@ -85,6 +91,7 @@ html[data-skin="gray"] {
   --modal-ink: rgba(50, 54, 58, 0.5);
   --noise-ink: rgba(0, 0, 0, 0.06);
   --hover-wash: rgba(0, 0, 0, 0.08);
+  --dice-pip: #c9ccd0;
 }
 html[data-skin="dark"] {
   --vt-bg: #17181d;
@@ -704,10 +711,12 @@ button[disabled]:hover { background: var(--fg); }
 .dice-face.f2 { transform: rotateX(90deg) translateZ(64px); }
 .dice-face.f5 { transform: rotateX(-90deg) translateZ(64px); }
 /* 점 — 전통 배치(맞은 면 합 7). 셀 번호는 js/play.js DICE_PIPS의
- * 그리드 셀(행 우선 1~9)과 일치 — 양쪽 동시 변경 금지. */
+ * 그리드 셀(행 우선 1~9)과 일치 — 양쪽 동시 변경 금지. 색 =
+ * --dice-pip(13-p 후속3 — 밝은 스킨은 진그레이 면 위에서 묻혀
+ * 밝은 회색으로 재정의, 기본·다크는 검정 유지). */
 .dice-pip {
   width: 22px; height: 22px; border-radius: 50%;
-  background: #26262e; place-self: center;
+  background: var(--dice-pip); place-self: center;
 }
 .dp-1 { grid-area: 1 / 1; } .dp-2 { grid-area: 1 / 2; }
 .dp-3 { grid-area: 1 / 3; } .dp-4 { grid-area: 2 / 1; }
