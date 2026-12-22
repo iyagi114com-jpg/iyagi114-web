@@ -853,7 +853,7 @@ button[disabled]:hover { background: var(--fg); }
 .nb-count { color: var(--fg-dim); font-weight: normal; }
 .nb-board-hr-row,
 .nb-row {
-  display: grid; grid-template-columns: 30px 110px 1fr 110px;
+  display: grid; grid-template-columns: 30px 110px 1fr 128px;
   gap: 8px; padding: 4px 10px; align-items: center;
   border-bottom: 1px dotted var(--rule);
 }
@@ -953,7 +953,7 @@ button[disabled]:hover { background: var(--fg); }
 @media (max-width: 480px) {
   .nb-base { font-size: 0; }
   .nb-board-hr-row,
-  .nb-row { grid-template-columns: 24px 84px 1fr 92px; gap: 6px; }
+  .nb-row { grid-template-columns: 24px 84px 1fr 104px; gap: 6px; }
 }
 /* 동작 최소화 — 비행·블링크 정적 대체(공은 숨김, HR은 정적). */
 @media (prefers-reduced-motion: reduce) {
