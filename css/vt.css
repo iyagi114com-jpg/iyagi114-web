@@ -732,6 +732,59 @@ button[disabled]:hover { background: var(--fg); }
 .dice-controls { margin: 8px 0; text-align: center; }
 .dice-count { margin-right: 12px; }
 
+/* ── 두더지 잡기 (라운드 13-q — 2026-12-22) ─────────────────────────── */
+
+/* 텍스트 아트 보드 — 3×3 그리드(중앙 정렬). 구멍 = 점선 테두리 +
+ * 어두운 면(타자연습 필드 관례), 번호 라벨은 코너 상시(숫자 키
+ * 안내 겸용). 색 전부 스킨 변수(하드코딩 금지). DOM은 js/play.js
+ * moleStart가 그린다(단일 메커니즘 — CSS는 레이아웃만 보유). */
+.mole-hud {
+  border: 1px solid var(--fg-dim); padding: 4px 10px; margin: 6px 0;
+  letter-spacing: 1px;
+}
+.mole-board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  max-width: 420px; margin: 10px auto;
+}
+.mole-hole {
+  position: relative; min-height: 84px; cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--fg-dim); background: var(--vt-bg-deep);
+}
+.mole-num {
+  position: absolute; left: 6px; top: 4px;
+  color: var(--fg-dim); font-size: 12px;
+}
+.mole-art {
+  color: var(--fg-dim); font-size: 20px; letter-spacing: 1px;
+  white-space: pre;
+}
+/* 두더지 등장 — 팝(아래에서 솟아오름, steps(2) DOS 감성). */
+.mole-hole.mole-up .mole-art {
+  color: var(--yellow);
+  animation: mole-pop 0.12s steps(2, jump-none);
+}
+@keyframes mole-pop { from { transform: translateY(8px); } }
+/* 맞힌 구멍 — 테두리가 짧게 붉게(쾅! 동봉 연출). */
+.mole-hole.mole-hit { animation: mole-hit 0.3s steps(2, jump-none); }
+@keyframes mole-hit {
+  0% { border-color: var(--red); }
+  100% { border-color: var(--fg-dim); }
+}
+/* 문구(쾅!/텅!) — 결과줄 관례(.dice-result)와 동일 자리·최소
+ * 높이(레이아웃 점프 방지). 색은 클래스별 재정의(히트=빨강,
+ * 텅=보조색) — 정의 순서상 아래 두 규칙이 이긴다. */
+.mole-msg {
+  min-height: 26px; margin: 6px 0; text-align: center;
+  color: var(--yellow); letter-spacing: 1px; font-weight: bold;
+}
+.mole-msg-hit { color: var(--red); }
+.mole-msg-miss { color: var(--fg-dim); }
+.mole-controls { margin: 8px 0; text-align: center; }
+/* 게임 오버 패널 — 점수 + 다시 시작(인라인). */
+.mole-over { margin: 8px 0; text-align: center; color: var(--white); }
+
 /* ── 딜 시트 (2026-12-20 라운드 13-b 알뜰구매 — 사용자 지시:
  * 알구몬 Sheet 준용) ── 목록 = 번호·상품·가격·등록 열 표
  * (라운드 13-c 사용자 지시: 판매처·마감 열 제거 — 마감 D-N·
